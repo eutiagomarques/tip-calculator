@@ -10,13 +10,24 @@ import UIKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    private let container = DefaultDependencyContainer()
 
-
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
+        
         let window = UIWindow(windowScene: windowScene)
-        let viewController = MainViewController(viewModel: MainViewModel())
+        
+        let viewModel = MainViewModel(
+            audioPlayer: container.audioService,
+            calculateTipUseCase: container.calculateTipUseCase,
+            splitBillUseCase: container.splitBillUseCase
+        )
+        
+        let viewController = MainViewController(viewModel: viewModel)
         window.rootViewController = viewController
         self.window = window
         window.makeKeyAndVisible()

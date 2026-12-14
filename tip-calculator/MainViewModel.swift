@@ -24,11 +24,18 @@ class MainViewModel {
     }
     
     private let audioPlayerService: AudioPlayerService
+    private let calculateTipUseCase: CalculateTipUseCaseProtocol
+    private let splitBillUseCase: SplitBillUseCaseProtocol
     
-    init(audioPlayer: AudioPlayerService = DefaultAudioPlayer()) {
+    init(
+        audioPlayer: AudioPlayerService,
+        calculateTipUseCase: CalculateTipUseCaseProtocol,
+        splitBillUseCase: SplitBillUseCaseProtocol
+    ) {
         self.audioPlayerService = audioPlayer
+        self.calculateTipUseCase = calculateTipUseCase
+        self.splitBillUseCase = splitBillUseCase
     }
-    
     
     func handler(input: inputPublisher) -> outputPublisher {
         
@@ -36,40 +43,33 @@ class MainViewModel {
             input.billPublisher,
             input.tipPublisher,
             input.splitPublisher)
-            .map { bill, tip, split in
-                let totalTip = self.getTipValue(bill: bill, tip: tip)
-                let totalBill = self.getTotalBill(bill: bill, tip: tip)
-                let amountPerPerson = totalBill / Double(split)
-                return Result(amountPerPerson: amountPerPerson, totalBill: totalBill, totalTip: totalTip)
+            .map { [weak self] bill, tip, split -> Result in
+                guard let self = self else { return Result.empty }
+                
+                let totalTip = self.calculateTipUseCase.execute(bill: bill, tip: tip)
+                let totalBill = bill + totalTip
+                let amountPerPerson = self.splitBillUseCase.execute(
+                    totalBill: totalBill,
+                    numberOfPeople: split
+                )
+                
+                return Result(
+                    amountPerPerson: amountPerPerson,
+                    totalBill: totalBill,
+                    totalTip: totalTip
+                )
             }.eraseToAnyPublisher()
         
-        let resultCalculatorPublisher = input.logoTapPublisher.handleEvents(receiveOutput: { [unowned self] in
-            audioPlayerService.play()
-        }).flatMap {
-            return Just($0)
-        }.eraseToAnyPublisher()
+        let resultCalculatorPublisher = input.logoTapPublisher
+            .handleEvents(receiveOutput: { [weak self] in
+                self?.audioPlayerService.play()
+            })
+            .flatMap { Just($0) }
+            .eraseToAnyPublisher()
                 
-        return outputPublisher(updateViewPublisher: updateViewPublisher,
-                               resultCalculatorPublisher: resultCalculatorPublisher)
-    }
-    
-    private func getTotalBill(bill: Double, tip: Tip) -> Double {
-        return bill + getTipValue(bill: bill, tip: tip)
-    }
-    
-    private func getTipValue(bill: Double,tip: Tip) -> Double {
-        switch tip {
-        case .tenPercent:
-            return bill * 0.10
-        case .fifteenPercent:
-            return bill * 0.15
-        case .twentyPercent:
-            return bill * 0.20
-        case .custom(let value):
-            let tipPercentage = Double(value) / 100
-            return bill * tipPercentage
-        case .none:
-            return 0
-        }
+        return outputPublisher(
+            updateViewPublisher: updateViewPublisher,
+            resultCalculatorPublisher: resultCalculatorPublisher
+        )
     }
 }

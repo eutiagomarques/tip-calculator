@@ -11,4 +11,6 @@ struct Result {
     let amountPerPerson: Double
     let totalBill: Double
     let totalTip: Double
+    
+    static let empty = Result(amountPerPerson: 0, totalBill: 0, totalTip: 0)
 }
