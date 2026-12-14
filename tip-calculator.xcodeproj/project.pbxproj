@@ -15,8 +15,8 @@
 		561D16CB2C3DD73E00EC6007 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 561D16CA2C3DD73E00EC6007 /* SnapshotTesting */; };
 		561D16CD2C3DDED100EC6007 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16CC2C3DDED100EC6007 /* MainViewController.swift */; };
 		561D16D02C3DE20700EC6007 /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16CF2C3DE20700EC6007 /* LogoView.swift */; };
-		561D16D22C3DE21000EC6007 /* ResultVIew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D12C3DE21000EC6007 /* ResultVIew.swift */; };
-		561D16D42C3DE22700EC6007 /* BilllInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D32C3DE22700EC6007 /* BilllInputView.swift */; };
+		561D16D22C3DE21000EC6007 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D12C3DE21000EC6007 /* ResultView.swift */; };
+		561D16D42C3DE22700EC6007 /* BillInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D32C3DE22700EC6007 /* BillInputView.swift */; };
 		561D16D62C3DE23C00EC6007 /* TipInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D52C3DE23C00EC6007 /* TipInputView.swift */; };
 		561D16D82C3DE24A00EC6007 /* SplitInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D72C3DE24A00EC6007 /* SplitInputView.swift */; };
 		56203A842CB899DB00D20205 /* Result.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56203A832CB899DB00D20205 /* Result.swift */; };
@@ -63,8 +63,8 @@
 		5617D51D2C7E7D5C00075E0E /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		561D16CC2C3DDED100EC6007 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		561D16CF2C3DE20700EC6007 /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
-		561D16D12C3DE21000EC6007 /* ResultVIew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultVIew.swift; sourceTree = "<group>"; };
-		561D16D32C3DE22700EC6007 /* BilllInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BilllInputView.swift; sourceTree = "<group>"; };
+		561D16D12C3DE21000EC6007 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		561D16D32C3DE22700EC6007 /* BillInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillInputView.swift; sourceTree = "<group>"; };
 		561D16D52C3DE23C00EC6007 /* TipInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipInputView.swift; sourceTree = "<group>"; };
 		561D16D72C3DE24A00EC6007 /* SplitInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitInputView.swift; sourceTree = "<group>"; };
 		56203A832CB899DB00D20205 /* Result.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Result.swift; sourceTree = "<group>"; };
@@ -145,8 +145,8 @@
 			children = (
 				5617D51F2C7E7D9700075E0E /* Components */,
 				561D16CF2C3DE20700EC6007 /* LogoView.swift */,
-				561D16D12C3DE21000EC6007 /* ResultVIew.swift */,
-				561D16D32C3DE22700EC6007 /* BilllInputView.swift */,
+				561D16D12C3DE21000EC6007 /* ResultView.swift */,
+				561D16D32C3DE22700EC6007 /* BillInputView.swift */,
 				561D16D52C3DE23C00EC6007 /* TipInputView.swift */,
 				561D16D72C3DE24A00EC6007 /* SplitInputView.swift */,
 			);
@@ -420,10 +420,10 @@
 				566A545E2CBC32D200627B50 /* UIResponder+Extension.swift in Sources */,
 				565A7EFA2C7FCF9C00F5F617 /* Tip.swift in Sources */,
 				56203A862CB89F5500D20205 /* String+Extension.swift in Sources */,
-				561D16D22C3DE21000EC6007 /* ResultVIew.swift in Sources */,
+				561D16D22C3DE21000EC6007 /* ResultView.swift in Sources */,
 				561D16CD2C3DDED100EC6007 /* MainViewController.swift in Sources */,
 				561D16D02C3DE20700EC6007 /* LogoView.swift in Sources */,
-				561D16D42C3DE22700EC6007 /* BilllInputView.swift in Sources */,
+				561D16D42C3DE22700EC6007 /* BillInputView.swift in Sources */,
 				5671C9702C41C38B0037502F /* AmountView.swift in Sources */,
 				5653242A2C3DD1D600AA430C /* AppDelegate.swift in Sources */,
 				5661B7422CB7415D000B25E5 /* MainViewModel.swift in Sources */,
