@@ -26,7 +26,7 @@ class BillInputView: UIView {
     
     private let textFieldContainerView: UIView =  {
         let view = UIView()
-        view.backgroundColor = .white
+        view.backgroundColor = AppColor.surface
         view.addCornerRadius(radius: 8.0)
         return view
     }()
@@ -44,8 +44,8 @@ class BillInputView: UIView {
         textField.keyboardType = .decimalPad
         textField.font = ThemeFont.demiBold(ofSize: 28)
         textField.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        textField.tintColor = ThemeColor.textColor
-        textField.textColor = ThemeColor.textColor
+        textField.tintColor = AppColor.primary
+        textField.textColor = AppColor.textPrimary
         let toolbar = UIToolbar(frame: CGRect(x: 0, y: 0, width: frame.size.width, height: 36))
         toolbar.barStyle = .default
         toolbar.sizeToFit()

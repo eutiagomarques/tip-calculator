@@ -21,13 +21,13 @@ class ResultView: UIView {
             attributes: [.font: ThemeFont.bold(ofSize: 48)])
         text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSMakeRange(0, 2))
         label.attributedText = text
-        label.textColor = ThemeColor.textColor
+        label.textColor = AppColor.primary
         return label
     }()
     
     private let separatorView: UIView = {
         let view = UIView()
-        view.backgroundColor = ThemeColor.separatorColor
+        view.backgroundColor = AppColor.accent
        return view
     }()
     
@@ -74,11 +74,13 @@ class ResultView: UIView {
     }
     
     private func makeLayout() {
-        backgroundColor = ThemeColor.backgroundColor
-        addShadow(offSet: CGSize(width: 0, height: 3),
-                  color: .black,
-                  radius: 12.0,
-                  opacity: 0.2)
+        backgroundColor = AppColor.surface
+        addShadow(
+            offSet: CGSize(width: 0, height: 3),
+            color: .black,
+            radius: 12.0,
+            opacity: 0.2
+        )
     }
     
     private func makeHierarchy() {

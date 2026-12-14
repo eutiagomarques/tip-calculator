@@ -83,8 +83,12 @@ class MainViewController: UIViewController {
         let outputPublisher = viewModel.handler(input: inputPublisher)
         
         outputPublisher.updateViewPublisher
-            .sink { result in
-                self.resultView.handler(result: result)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] result in
+                UIView.animate(withDuration: 0.3, delay: 0, options: .curveEaseOut) {
+                    self?.resultView.handler(result: result)
+                    self?.resultView.alpha = 1.0
+                }
             }
             .store(in: &cancellables)
         
@@ -114,7 +118,7 @@ class MainViewController: UIViewController {
     }
     
     private func makeLayout() {
-        view.backgroundColor = ThemeColor.backgroundColor
+        view.backgroundColor = AppColor.background
     }
     
     private func makeHierarchy() {
