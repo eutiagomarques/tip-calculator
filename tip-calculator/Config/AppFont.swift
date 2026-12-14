@@ -55,18 +55,3 @@ enum AppFont {
         }
     }
 }
-
-// MARK: - Legacy ThemeFont Compatibility
-struct ThemeFont {
-    static func bold(ofSize size: CGFloat) -> UIFont {
-        UIFont.systemFont(ofSize: size, weight: .bold)
-    }
-    
-    static func demiBold(ofSize size: CGFloat) -> UIFont {
-        UIFont.systemFont(ofSize: size, weight: .semibold)
-    }
-    
-    static func regular(ofSize size: CGFloat) -> UIFont {
-        UIFont.systemFont(ofSize: size, weight: .regular)
-    }
-}
