@@ -15,7 +15,7 @@ class MainViewModel {
         let billPublisher: AnyPublisher<Double, Never>
         let tipPublisher: AnyPublisher<Tip, Never>
         let splitPublisher: AnyPublisher<Int, Never>
-        let logoTapPublisher: AnyPublisher<Void, Never>
+        let clearButtonTapPublisher: AnyPublisher<Void, Never>
     }
 
     struct outputPublisher {
@@ -60,7 +60,7 @@ class MainViewModel {
                 )
             }.eraseToAnyPublisher()
         
-        let resultCalculatorPublisher = input.logoTapPublisher
+        let resultCalculatorPublisher = input.clearButtonTapPublisher
             .handleEvents(receiveOutput: { [weak self] in
                 self?.audioPlayerService.play()
             })

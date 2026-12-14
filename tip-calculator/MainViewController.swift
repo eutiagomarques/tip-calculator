@@ -20,6 +20,16 @@ class MainViewController: UIViewController {
     private let tipInputView = TipInputView()
     private let splitInputView = SplitInputView()
     
+    private lazy var clearButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Limpar", for: .normal)
+        button.titleLabel?.font = ThemeFont.demiBold(ofSize: 18)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = AppColor.accent
+        button.layer.cornerRadius = 12
+        return button
+    }()
+    
     private var cancellables = Set<AnyCancellable>()
     
     private lazy var viewTapPublisher: AnyPublisher<Void, Never> = {
@@ -29,12 +39,9 @@ class MainViewController: UIViewController {
             Just(())
         }.eraseToAnyPublisher()
     }()
-
-    private lazy var logoViewTapPublisher: AnyPublisher<Void, Never> = {
-        let tapGesture = UITapGestureRecognizer(target: self, action: nil)
-        tapGesture.numberOfTapsRequired = 2
-        logoView.addGestureRecognizer(tapGesture)
-        return tapGesture.tapPublisher.flatMap { _ in
+    
+    private lazy var clearButtonTapPublisher: AnyPublisher<Void, Never> = {
+        clearButton.tapPublisher.flatMap { _ in
             Just(())
         }.eraseToAnyPublisher()
     }()
@@ -45,11 +52,12 @@ class MainViewController: UIViewController {
             resultView,
             billInputView,
             tipInputView,
-            splitInputView
+            splitInputView,
+            clearButton
        ])
         
         stackView.axis = .vertical
-        stackView.spacing = 36
+        stackView.spacing = 24
         return stackView
     }()
     
@@ -77,7 +85,7 @@ class MainViewController: UIViewController {
             billPublisher: billInputView.valuePublisher,
             tipPublisher: tipInputView.valuePublisher,
             splitPublisher: splitInputView.valuePublisher,
-            logoTapPublisher: logoViewTapPublisher
+            clearButtonTapPublisher: clearButtonTapPublisher
         )
         
         let outputPublisher = viewModel.handler(input: inputPublisher)
@@ -92,22 +100,11 @@ class MainViewController: UIViewController {
             }
             .store(in: &cancellables)
         
-        outputPublisher.resultCalculatorPublisher.sink { [unowned self] _ in
+        outputPublisher.resultCalculatorPublisher.sink { [weak self] _ in
+            guard let self = self else { return }
             billInputView.reset()
             tipInputView.reset()
             splitInputView.reset()
-            
-            UIView.animate(withDuration: 0.1,
-                           delay: 0,
-                           usingSpringWithDamping: 0.5,
-                           initialSpringVelocity: 0.5,
-                           options: .curveEaseInOut) {
-                self.logoView.transform = .init(scaleX: 1.5, y: 1.5)
-            } completion: { _ in
-                UIView.animate(withDuration: 0.1) {
-                    self.logoView.transform = .identity
-                }
-            }
         }.store(in: &cancellables)
     }
     
@@ -135,11 +132,11 @@ class MainViewController: UIViewController {
         }
         
         logoView.snp.makeConstraints { make in
-            make.height.equalTo(48)
+            make.height.equalTo(40)
         }
         
         resultView.snp.makeConstraints { make in
-            make.height.equalTo(224)
+            make.height.equalTo(200)
         }
         
         billInputView.snp.makeConstraints { make in
@@ -147,11 +144,15 @@ class MainViewController: UIViewController {
         }
         
         tipInputView.snp.makeConstraints { make in
-            make.height.equalTo(127)
+            make.height.equalTo(110)
         }
         
         splitInputView.snp.makeConstraints { make in
             make.height.equalTo(56)
+        }
+        
+        clearButton.snp.makeConstraints { make in
+            make.height.equalTo(50)
         }
     }
 }
