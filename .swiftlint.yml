@@ -1,0 +1,49 @@
+disabled_rules:
+  - trailing_whitespace
+  - identifier_name
+
+opt_in_rules:
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - explicit_init
+  - explicit_type_interface
+  - fatal_error_message
+  - pattern_matching_keywords
+  - redundant_nil_coalescing
+  - sorted_imports
+  - vertical_whitespace_closing_braces
+
+included:
+  - tip-calculator
+
+excluded:
+  - tip-calculatorTests
+  - tip-calculatorUITests
+  - Pods
+  - .build
+
+line_length:
+  warning: 120
+  error: 150
+
+file_length:
+  warning: 400
+  error: 500
+
+function_body_length:
+  warning: 50
+  error: 100
+
+type_body_length:
+  warning: 300
+  error: 400
+
+cyclomatic_complexity:
+  warning: 10
+  error: 20
+
+force_cast: error
+force_try: error
+force_unwrapping: error
+
+reporter: "xcode"

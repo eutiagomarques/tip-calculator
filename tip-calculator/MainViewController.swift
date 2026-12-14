@@ -15,8 +15,8 @@ class MainViewController: UIViewController {
     private let viewModel: MainViewModel
     
     private let logoView = LogoView()
-    private let resultView = ResultVIew()
-    private let billInputView = BilllInputView()
+    private let resultView = ResultView()
+    private let billInputView = BillInputView()
     private let tipInputView = TipInputView()
     private let splitInputView = SplitInputView()
     

@@ -1,5 +1,5 @@
 //
-//  ResultVIew.swift
+//  ResultView.swift
 //  tip-calculator
 //
 //  Created by Tiago de Souza Marques on 09/07/24.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ResultVIew: UIView {
+class ResultView: UIView {
     
     private let headerLabel: UILabel = {
         LabelFactory.build(text: "Total p/ pessoa", font: ThemeFont.demiBold(ofSize: 18))

@@ -1,5 +1,5 @@
 //
-//  BilllInputView.swift
+//  BillInputView.swift
 //  tip-calculator
 //
 //  Created by Tiago de Souza Marques on 09/07/24.
@@ -9,7 +9,7 @@ import UIKit
 import Combine
 import CombineCocoa
 
-class BilllInputView: UIView {
+class BillInputView: UIView {
     
     private let billSubject = PassthroughSubject<Double, Never>()
     var valuePublisher: AnyPublisher<Double, Never> {
