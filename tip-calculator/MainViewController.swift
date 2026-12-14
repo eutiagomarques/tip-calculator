@@ -128,11 +128,11 @@ class MainViewController: UIViewController {
             make.leading.equalTo(view.snp_leadingMargin).offset(16)
             make.trailing.equalTo(view.snp_trailingMargin).offset(-16)
             make.bottom.equalTo(view.snp_bottomMargin).offset(-16)
-            make.top.equalTo(view.snp_topMargin).offset(16)
+            make.top.equalTo(view.snp_topMargin).offset(24)
         }
         
         logoView.snp.makeConstraints { make in
-            make.height.equalTo(40)
+            make.height.equalTo(48)
         }
         
         resultView.snp.makeConstraints { make in
