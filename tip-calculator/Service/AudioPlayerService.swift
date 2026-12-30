@@ -5,8 +5,8 @@
 //  Created by Tiago de Souza Marques on 11/03/26.
 //
 
-import Foundation
 import AVFoundation
+import Foundation
 
 protocol AudioPlayerService {
     func play()

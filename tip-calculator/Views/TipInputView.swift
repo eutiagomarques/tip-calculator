@@ -5,9 +5,9 @@
 //  Created by Tiago de Souza Marques on 09/07/24.
 //
 
-import UIKit
 import Combine
 import CombineCocoa
+import UIKit
 
 class TipInputView: UIView {
     
@@ -129,7 +129,7 @@ class TipInputView: UIView {
             [cancelAction, confirmAction].forEach(controller.addAction(_:))
             return controller
         }()
-        parentViewController.present(alertController, animated: true)
+        parentViewController?.present(alertController, animated: true)
     }
     
     private func makeLayout() {
@@ -155,7 +155,7 @@ class TipInputView: UIView {
         }
     }
     
-    private func buildTipButton(tip: Tip) -> UIButton{
+    private func buildTipButton(tip: Tip) -> UIButton {
         let button = UIButton(type: .custom)
         button.backgroundColor = ThemeColor.primaryColor
         button.addCornerRadius(radius: 8.0)
@@ -167,7 +167,7 @@ class TipInputView: UIView {
             ])
         text.addAttributes([
             .font: ThemeFont.demiBold(ofSize: 14)
-        ], range: NSMakeRange(2, 1))
+        ], range: NSRange(location: 2, length: 1))
         button.setAttributedTitle(text, for: .normal)
         return button
     }

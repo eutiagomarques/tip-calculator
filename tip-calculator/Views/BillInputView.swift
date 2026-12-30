@@ -5,9 +5,9 @@
 //  Created by Tiago de Souza Marques on 09/07/24.
 //
 
-import UIKit
 import Combine
 import CombineCocoa
+import UIKit
 
 class BillInputView: UIView {
     
@@ -112,7 +112,6 @@ class BillInputView: UIView {
             make.trailing.equalTo(textFieldContainerView.snp.trailing).offset(-16)
         }
     }
-    
     
     @objc private func finishButtonTapped() {
         textField.endEditing(true)

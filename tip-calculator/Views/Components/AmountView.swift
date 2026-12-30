@@ -29,7 +29,7 @@ class AmountView: UIView {
             ])
         text.addAttributes([
             .font: ThemeFont.bold(ofSize: 15)
-        ], range: NSMakeRange(0, 2))
+        ], range: NSRange(location: 0, length: 2))
         label.attributedText = text
         return label
     }()
@@ -73,7 +73,7 @@ class AmountView: UIView {
         let text: NSMutableAttributedString = NSMutableAttributedString(
             string: value.currencyFormat,
             attributes: [.font: ThemeFont.bold(ofSize: 24)])
-        text.addAttributes([.font: ThemeFont.bold(ofSize: 16)], range: NSMakeRange(0, 2))
+        text.addAttributes([.font: ThemeFont.bold(ofSize: 16)], range: NSRange(location: 0, length: 2))
         amountLabel.attributedText = text
     }
 }

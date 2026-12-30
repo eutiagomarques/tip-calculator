@@ -5,9 +5,9 @@
 //  Created by Tiago de Souza Marques on 09/07/24.
 //
 
-import UIKit
 import Combine
 import CombineCocoa
+import UIKit
 
 class SplitInputView: UIView {
     
@@ -106,7 +106,6 @@ class SplitInputView: UIView {
             make.trailing.equalTo(hStackView.snp.leading).offset(-24)
             make.width.equalTo(68)
         }
-
     }
     
     private func buildButton(text: String, corner: CACornerMask) -> UIButton {

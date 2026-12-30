@@ -5,10 +5,10 @@
 //  Created by Tiago de Souza Marques on 09/07/24.
 //
 
-import UIKit
-import SnapKit
 import Combine
 import CombineCocoa
+import SnapKit
+import UIKit
 
 class MainViewController: UIViewController {
     
@@ -81,7 +81,7 @@ class MainViewController: UIViewController {
     
     private func makeBinds() {
         
-        let inputPublisher = MainViewModel.inputPublisher(
+        let inputPublisher = MainViewModel.Input(
             billPublisher: billInputView.valuePublisher,
             tipPublisher: tipInputView.valuePublisher,
             splitPublisher: splitInputView.valuePublisher,

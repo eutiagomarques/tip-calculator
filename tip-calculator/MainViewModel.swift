@@ -5,20 +5,20 @@
 //  Created by Tiago de Souza Marques on 09/10/24.
 //
 
-import Foundation
 import Combine
 import CombineCocoa
+import Foundation
 
 class MainViewModel {
     
-    struct inputPublisher {
+    struct Input {
         let billPublisher: AnyPublisher<Double, Never>
         let tipPublisher: AnyPublisher<Tip, Never>
         let splitPublisher: AnyPublisher<Int, Never>
         let clearButtonTapPublisher: AnyPublisher<Void, Never>
     }
 
-    struct outputPublisher {
+    struct Output {
         let updateViewPublisher: AnyPublisher<Result, Never>
         let resultCalculatorPublisher: AnyPublisher<Void, Never>
     }
@@ -37,7 +37,7 @@ class MainViewModel {
         self.splitBillUseCase = splitBillUseCase
     }
     
-    func handler(input: inputPublisher) -> outputPublisher {
+    func handler(input: Input) -> Output {
         
         let updateViewPublisher = Publishers.CombineLatest3(
             input.billPublisher,
@@ -67,7 +67,7 @@ class MainViewModel {
             .flatMap { Just($0) }
             .eraseToAnyPublisher()
                 
-        return outputPublisher(
+        return Output(
             updateViewPublisher: updateViewPublisher,
             resultCalculatorPublisher: resultCalculatorPublisher
         )

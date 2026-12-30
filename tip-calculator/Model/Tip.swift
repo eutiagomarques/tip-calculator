@@ -5,7 +5,6 @@
 //  Created by Tiago de Souza Marques on 28/08/24.
 //
 
-
 enum Tip {
     case none
     case tenPercent

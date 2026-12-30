@@ -6,7 +6,6 @@ opt_in_rules:
   - force_unwrapping
   - implicitly_unwrapped_optional
   - explicit_init
-  - explicit_type_interface
   - fatal_error_message
   - pattern_matching_keywords
   - redundant_nil_coalescing

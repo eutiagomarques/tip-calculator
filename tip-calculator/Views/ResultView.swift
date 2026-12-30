@@ -19,7 +19,7 @@ class ResultView: UIView {
         let text = NSMutableAttributedString(
             string: "R$0,00",
             attributes: [.font: ThemeFont.bold(ofSize: 48)])
-        text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSMakeRange(0, 2))
+        text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSRange(location: 0, length: 2))
         label.attributedText = text
         label.textColor = AppColor.primary
         return label
@@ -95,7 +95,7 @@ class ResultView: UIView {
             make.top.equalTo(snp.top).offset(24)
         }
         
-        separatorView.snp.makeConstraints{ make in
+        separatorView.snp.makeConstraints { make in
             make.height.equalTo(2)
         }
     }
@@ -104,7 +104,7 @@ class ResultView: UIView {
         let text = NSMutableAttributedString(
             string: result.amountPerPerson.currencyFormat,
             attributes: [.font: ThemeFont.bold(ofSize: 48)])
-        text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSMakeRange(0, 2))
+        text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSRange(location: 0, length: 2))
         amountPerPersonLabel.attributedText = text
         
         totalBillView.handler(value: result.totalBill)

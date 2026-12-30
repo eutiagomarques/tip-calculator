@@ -47,7 +47,7 @@ final class MainViewModelTests: XCTestCase {
         let splitSubject = PassthroughSubject<Int, Never>()
         let clearTapSubject = PassthroughSubject<Void, Never>()
         
-        let input = MainViewModel.inputPublisher(
+        let input = MainViewModel.Input(
             billPublisher: billSubject.eraseToAnyPublisher(),
             tipPublisher: tipSubject.eraseToAnyPublisher(),
             splitPublisher: splitSubject.eraseToAnyPublisher(),
@@ -83,7 +83,7 @@ final class MainViewModelTests: XCTestCase {
         let splitSubject = PassthroughSubject<Int, Never>()
         let clearTapSubject = PassthroughSubject<Void, Never>()
         
-        let input = MainViewModel.inputPublisher(
+        let input = MainViewModel.Input(
             billPublisher: billSubject.eraseToAnyPublisher(),
             tipPublisher: tipSubject.eraseToAnyPublisher(),
             splitPublisher: splitSubject.eraseToAnyPublisher(),

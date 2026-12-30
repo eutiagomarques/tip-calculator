@@ -5,9 +5,9 @@
 //  Created by Tiago de Souza Marques on 09/07/24.
 //
 
-import UIKit
 import Combine
 import CombineCocoa
+import UIKit
 
 class LogoView: UIView {
     
@@ -23,7 +23,7 @@ class LogoView: UIView {
         let text = NSMutableAttributedString(
             string: "Mr. DOLOROSA",
             attributes: [.font: ThemeFont.demiBold(ofSize: 16)])
-        text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSMakeRange(3, 9))
+        text.addAttributes([.font: ThemeFont.bold(ofSize: 24)], range: NSRange(location: 3, length: 9))
         label.attributedText = text
         label.textColor = ThemeColor.textColor
         return label
@@ -56,7 +56,6 @@ class LogoView: UIView {
         return stackView
     }()
     
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         makeLayout()
@@ -80,10 +79,9 @@ class LogoView: UIView {
         hStackView.snp.makeConstraints { make in
             make.top.bottom.equalToSuperview()
             make.centerX.equalToSuperview()
-
         }
         
-        logoView.snp.makeConstraints{ make in
+        logoView.snp.makeConstraints { make in
             make.height.equalTo(logoView.snp.width)
         }
     }
