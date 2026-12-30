@@ -39,19 +39,19 @@ final class MainViewModelTests: XCTestCase {
         super.tearDown()
     }
     
-    func testViewModel_calculatesCorrectResult() {
+    func testViewModel_calculatesCorrectResult() throws {
         let expectation = expectation(description: "Result calculation")
         
         let billSubject = PassthroughSubject<Double, Never>()
         let tipSubject = PassthroughSubject<Tip, Never>()
         let splitSubject = PassthroughSubject<Int, Never>()
-        let logoTapSubject = PassthroughSubject<Void, Never>()
+        let clearTapSubject = PassthroughSubject<Void, Never>()
         
         let input = MainViewModel.inputPublisher(
             billPublisher: billSubject.eraseToAnyPublisher(),
             tipPublisher: tipSubject.eraseToAnyPublisher(),
             splitPublisher: splitSubject.eraseToAnyPublisher(),
-            logoTapPublisher: logoTapSubject.eraseToAnyPublisher()
+            clearButtonTapPublisher: clearTapSubject.eraseToAnyPublisher()
         )
         
         let output = sut.handler(input: input)
@@ -69,25 +69,25 @@ final class MainViewModelTests: XCTestCase {
         
         waitForExpectations(timeout: 1)
         
-        XCTAssertNotNil(receivedResult)
-        XCTAssertEqual(receivedResult?.totalTip, 10, accuracy: 0.01)
-        XCTAssertEqual(receivedResult?.totalBill, 110, accuracy: 0.01)
-        XCTAssertEqual(receivedResult?.amountPerPerson, 55, accuracy: 0.01)
+        let result = try XCTUnwrap(receivedResult)
+        XCTAssertEqual(result.totalTip, 10, accuracy: 0.01)
+        XCTAssertEqual(result.totalBill, 110, accuracy: 0.01)
+        XCTAssertEqual(result.amountPerPerson, 55, accuracy: 0.01)
     }
     
-    func testViewModel_logoTapTriggersAudio() {
-        let expectation = expectation(description: "Audio plays on logo tap")
+    func testViewModel_clearTapTriggersAudio() {
+        let expectation = expectation(description: "Audio plays on clear tap")
         
         let billSubject = PassthroughSubject<Double, Never>()
         let tipSubject = PassthroughSubject<Tip, Never>()
         let splitSubject = PassthroughSubject<Int, Never>()
-        let logoTapSubject = PassthroughSubject<Void, Never>()
+        let clearTapSubject = PassthroughSubject<Void, Never>()
         
         let input = MainViewModel.inputPublisher(
             billPublisher: billSubject.eraseToAnyPublisher(),
             tipPublisher: tipSubject.eraseToAnyPublisher(),
             splitPublisher: splitSubject.eraseToAnyPublisher(),
-            logoTapPublisher: logoTapSubject.eraseToAnyPublisher()
+            clearButtonTapPublisher: clearTapSubject.eraseToAnyPublisher()
         )
         
         let output = sut.handler(input: input)
@@ -96,7 +96,7 @@ final class MainViewModelTests: XCTestCase {
             expectation.fulfill()
         }.store(in: &cancellables)
         
-        logoTapSubject.send()
+        clearTapSubject.send()
         
         waitForExpectations(timeout: 1)
         

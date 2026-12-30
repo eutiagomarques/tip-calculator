@@ -12,7 +12,6 @@
 		561D16C32C3DD6E800EC6007 /* CombineCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 561D16C22C3DD6E800EC6007 /* CombineCocoa */; };
 		561D16C52C3DD6EC00EC6007 /* CombineCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 561D16C42C3DD6EC00EC6007 /* CombineCocoa */; };
 		561D16C82C3DD70800EC6007 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 561D16C72C3DD70800EC6007 /* SnapKit */; };
-		561D16CB2C3DD73E00EC6007 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 561D16CA2C3DD73E00EC6007 /* SnapshotTesting */; };
 		561D16CD2C3DDED100EC6007 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16CC2C3DDED100EC6007 /* MainViewController.swift */; };
 		561D16D02C3DE20700EC6007 /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16CF2C3DE20700EC6007 /* LogoView.swift */; };
 		561D16D22C3DE21000EC6007 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561D16D12C3DE21000EC6007 /* ResultView.swift */; };
@@ -38,8 +37,11 @@
 		56841D1B2C3EB84400E6ED81 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56841D1A2C3EB84400E6ED81 /* UIColor+Extension.swift */; };
 		56841D1D2C3EBE6300E6ED81 /* ThemeFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56841D1C2C3EBE6300E6ED81 /* ThemeFont.swift */; };
 		56841D202C3EC9B800E6ED81 /* LabelFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56841D1F2C3EC9B800E6ED81 /* LabelFactory.swift */; };
+		8A7C2BB00261F465E1A79DFE /* CalculateTipUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59254EDD2DBC84639B43DA8 /* CalculateTipUseCaseTests.swift */; };
+		A499BFD2DC9919A3DAAD0A43 /* MainViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0304B4369D896161D330072 /* MainViewModelTests.swift */; };
 		AC87C1302F62302400977814 /* click.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AC87C12F2F62302400977814 /* click.m4a */; };
 		AC87C1332F62305600977814 /* AudioPlayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC87C1322F62305200977814 /* AudioPlayerService.swift */; };
+		D39881E4EE1E823F1C6EDB7D /* SplitBillUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7379009DC6A92F4096948E79 /* SplitBillUseCaseTests.swift */; };
 		EA8CC14A30D0983F004B90BF /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8CC14930D0983F004B90BF /* Spacing.swift */; };
 		EA8CC14B30D0983F004B90BF /* AppColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8CC14730D0983F004B90BF /* AppColor.swift */; };
 		EA8CC14C30D0983F004B90BF /* AppFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8CC14830D0983F004B90BF /* AppFont.swift */; };
@@ -97,8 +99,11 @@
 		56841D1A2C3EB84400E6ED81 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		56841D1C2C3EBE6300E6ED81 /* ThemeFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeFont.swift; sourceTree = "<group>"; };
 		56841D1F2C3EC9B800E6ED81 /* LabelFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelFactory.swift; sourceTree = "<group>"; };
+		7379009DC6A92F4096948E79 /* SplitBillUseCaseTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SplitBillUseCaseTests.swift; sourceTree = "<group>"; };
 		AC87C12F2F62302400977814 /* click.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = click.m4a; sourceTree = "<group>"; };
 		AC87C1322F62305200977814 /* AudioPlayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerService.swift; sourceTree = "<group>"; };
+		E0304B4369D896161D330072 /* MainViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainViewModelTests.swift; sourceTree = "<group>"; };
+		E59254EDD2DBC84639B43DA8 /* CalculateTipUseCaseTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculateTipUseCaseTests.swift; sourceTree = "<group>"; };
 		EA8CC14730D0983F004B90BF /* AppColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColor.swift; sourceTree = "<group>"; };
 		EA8CC14830D0983F004B90BF /* AppFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFont.swift; sourceTree = "<group>"; };
 		EA8CC14930D0983F004B90BF /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
@@ -123,7 +128,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				561D16C32C3DD6E800EC6007 /* CombineCocoa in Frameworks */,
-				561D16CB2C3DD73E00EC6007 /* SnapshotTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -215,6 +219,9 @@
 			isa = PBXGroup;
 			children = (
 				565324402C3DD1D800AA430C /* tip_calculatorTests.swift */,
+				E59254EDD2DBC84639B43DA8 /* CalculateTipUseCaseTests.swift */,
+				7379009DC6A92F4096948E79 /* SplitBillUseCaseTests.swift */,
+				E0304B4369D896161D330072 /* MainViewModelTests.swift */,
 			);
 			path = "tip-calculatorTests";
 			sourceTree = "<group>";
@@ -351,7 +358,6 @@
 			name = "tip-calculatorTests";
 			packageProductDependencies = (
 				561D16C22C3DD6E800EC6007 /* CombineCocoa */,
-				561D16CA2C3DD73E00EC6007 /* SnapshotTesting */,
 			);
 			productName = "tip-calculatorTests";
 			productReference = 5653243C2C3DD1D800AA430C /* tip-calculatorTests.xctest */;
@@ -413,7 +419,6 @@
 			packageReferences = (
 				561D16BE2C3DD6E000EC6007 /* XCRemoteSwiftPackageReference "CombineCocoa" */,
 				561D16C62C3DD70800EC6007 /* XCRemoteSwiftPackageReference "SnapKit" */,
-				561D16C92C3DD73E00EC6007 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 			);
 			productRefGroup = 565324272C3DD1D600AA430C /* Products */;
 			projectDirPath = "";
@@ -495,6 +500,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				565324412C3DD1D800AA430C /* tip_calculatorTests.swift in Sources */,
+				8A7C2BB00261F465E1A79DFE /* CalculateTipUseCaseTests.swift in Sources */,
+				D39881E4EE1E823F1C6EDB7D /* SplitBillUseCaseTests.swift in Sources */,
+				A499BFD2DC9919A3DAAD0A43 /* MainViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -841,14 +849,6 @@
 				minimumVersion = 5.7.1;
 			};
 		};
-		561D16C92C3DD73E00EC6007 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 1.17.1;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -871,11 +871,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 561D16C62C3DD70800EC6007 /* XCRemoteSwiftPackageReference "SnapKit" */;
 			productName = SnapKit;
-		};
-		561D16CA2C3DD73E00EC6007 /* SnapshotTesting */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 561D16C92C3DD73E00EC6007 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
-			productName = SnapshotTesting;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
