@@ -9,6 +9,7 @@ import Foundation
 
 extension String {
     func toDouble() -> Double? {
-        Double(self)
+        // The decimal pad types "," in locales such as pt-BR
+        Double(replacingOccurrences(of: ",", with: "."))
     }
 }

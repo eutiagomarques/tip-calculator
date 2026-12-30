@@ -15,9 +15,6 @@ extension UIView {
         layer.shadowColor = color.cgColor
         layer.shadowRadius = radius
         layer.shadowOpacity = opacity
-        let bgColor = backgroundColor?.cgColor
-        backgroundColor = nil
-        layer.backgroundColor = bgColor
     }
     
     func addCornerRadius(radius: CGFloat) {

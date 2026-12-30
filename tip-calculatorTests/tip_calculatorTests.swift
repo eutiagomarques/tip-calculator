@@ -9,9 +9,14 @@ import XCTest
 @testable import tip_calculator
 
 final class tip_calculatorTests: XCTestCase {
-    // Test suite placeholder - actual tests are in dedicated test files:
-    // - CalculateTipUseCaseTests
-    // - SplitBillUseCaseTests
-    // - MainViewModelTests
-}
+    func testToDouble_acceptsCommaAndDot() {
+        XCTAssertEqual("12,50".toDouble(), 12.5)
+        XCTAssertEqual("12.50".toDouble(), 12.5)
+        XCTAssertEqual("240".toDouble(), 240)
+    }
 
+    func testToDouble_withInvalidText_returnsNil() {
+        XCTAssertNil("".toDouble())
+        XCTAssertNil("abc".toDouble())
+    }
+}

@@ -12,7 +12,8 @@ import CombineCocoa
 class LogoView: UIView {
     
     private let logoView: UIImageView = {
-        let image = UIImageView(image: .init(named: "icCalculatorBW"))
+        let image = UIImageView(image: UIImage(named: "icCalculatorBW")?.withRenderingMode(.alwaysTemplate))
+        image.tintColor = AppColor.textPrimary
         image.contentMode = .scaleAspectFit
         return image
     }()

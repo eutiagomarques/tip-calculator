@@ -20,7 +20,7 @@ class AmountView: UIView {
     
     private lazy var amountLabel: UILabel = {
        let label = UILabel()
-        label.textColor = ThemeColor.primaryColor
+        label.textColor = AppColor.primary
         label.textAlignment = textAlignment
         let text = NSMutableAttributedString(
             string: "R$0,00",

@@ -55,7 +55,7 @@ class BillInputView: UIView {
             target: self,
             action: #selector(finishButtonTapped)
         )
-        toolbar.items = [doneButton]
+        toolbar.items = [.flexibleSpace(), doneButton]
         toolbar.isUserInteractionEnabled = true
         textField.inputAccessoryView = toolbar
         return textField
